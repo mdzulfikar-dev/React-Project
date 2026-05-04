@@ -6,8 +6,10 @@ const App = () => {
   const [url,setUrl] = useState("")
   const [role,setRole] = useState("")
   const [desc,setDesc] = useState("")
-
-  const [data,setData] = useState([]);
+  localStorage.clear()
+  const localData = JSON.parse(localStorage.getItem("all-users")) || []
+  // const [data,setData] = useState([]);
+  const [data,setData] = useState(localData);
 
   const formHandler = (e)=>{
     e.preventDefault()
@@ -15,8 +17,11 @@ const App = () => {
     // user.push({name,url,role,desc})
     // console.log(user)
     
-    setData([...data,{name,url,role,desc}])
+    const oldData = [...data];
+    oldData.push({name,url,role,desc}) 
 
+    setData(oldData)
+     localStorage.setItem("all-users", JSON.stringify(oldData))
     setName("")
     setRole("")
     setUrl("")
@@ -25,8 +30,17 @@ const App = () => {
 
   const deleteHandler = (e)=>{
     const copyUser = [...data]
-    copyUser.splice(e,1)
+    const conf = confirm("Are you really wants to delete this element?")
+
+    if(conf){
+      copyUser.splice(e,1)
+      
+    }else{
+      alert("Element not deleted.")
+    }
+    
     setData(copyUser)
+    localStorage.setItem("all-users", JSON.stringify(copyUser))
   }
   return (
     <div className='flex flex-col  bg-gray-950 h-screen text-white'>
@@ -70,7 +84,7 @@ const App = () => {
 
       <div className='px-4 py-10 flex gap-5 flex-wrap'>
         {data.map((elem,idx)=>{
-          return <Card   elem={elem}  deleteHandler={deleteHandler}/>
+          return <Card key={idx}   elem={elem}  deleteHandler={deleteHandler}/>
         })}
       </div>
       

@@ -1,6 +1,7 @@
 import React from 'react'
 
-const Card = ({elem}) => {
+const Card = ({elem, deleteHandler}) => {
+
   return (
    <div  className='
           lg:w-[23vw] md:w-[30vw] sm:w-[45vw] rounded-xl py-8 px-8 flex  items-center flex-col bg-mist-800'>
@@ -10,7 +11,7 @@ const Card = ({elem}) => {
             <p className='text-sm font-medium leading-tight text-center'>{elem.desc}</p>
             <button 
             onClick={(e)=>{
-              elem.deleteHandler(e)
+              deleteHandler(e)
             }}
             className='px-4 py-2 rounded text-xs cursor-pointer active:scale-95 bg-red-600 '>Remove</button>
 
